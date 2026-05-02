@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sol & Ember | Intensity Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="visualizer" aria-labelledby="visualizer-title">
+      <div class="ambient-glow" aria-hidden="true"></div>
+
+      <div class="content-panel">
+        <p class="eyebrow">Sol &amp; Ember Studio</p>
+        <h1 id="visualizer-title">Choose your heat, match your energy.</h1>
+        <p class="intro">
+          Move between Restorative, Flow, and Inferno to preview how temperature,
+          lighting, and physical demand shift across the studio schedule.
+        </p>
+
+        <div class="selector-card" role="group" aria-label="Select yoga intensity tier">
+          <div class="tier-tabs" aria-label="Intensity options">
+            <button class="tier-tab is-active" type="button" data-tier="0" aria-label="Select Restorative intensity" aria-pressed="true">
+              Restorative
+            </button>
+            <button class="tier-tab" type="button" data-tier="1" aria-label="Select Flow intensity" aria-pressed="false">
+              Flow
+            </button>
+            <button class="tier-tab" type="button" data-tier="2" aria-label="Select Inferno intensity" aria-pressed="false">
+              Inferno
+            </button>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </div>
+
+          <label class="slider-label" for="intensityRange">
+            <span>Intensity</span>
+            <strong id="tierName">Restorative</strong>
+          </label>
+          <input
+            id="intensityRange"
+            class="intensity-slider"
+            type="range"
+            min="0"
+            max="2"
+            step="1"
+            value="0"
+            aria-label="Intensity level slider"
+          />
+        </div>
+
+        <div class="stats-grid" aria-live="polite">
+          <article class="stat-card">
+            <span>Heat Range</span>
+            <strong id="heatRange">75°F – 82°F</strong>
+          </article>
+          <article class="stat-card">
+            <span>Lighting</span>
+            <strong id="lightingLevel">Soft blue-green glow</strong>
+          </article>
+          <article class="stat-card">
+            <span>Demand</span>
+            <strong id="demandLevel">Low impact</strong>
+          </article>
+        </div>
+
+        <div class="description-card" aria-live="polite">
+          <h2 id="focusTitle">Breath-led recovery</h2>
+          <p id="focusDescription">
+            A calming room profile designed for deep stretching, slower transitions,
+            nervous-system reset, and gentle mobility work.
+          </p>
+        </div>
+      </div>
+
+      <aside class="preview-panel" aria-label="Selected class intensity preview">
+        <div class="orb-wrap">
+          <div id="iconOrb" class="icon-orb" aria-hidden="true"></div>
+          <div id="iconMount" class="icon-mount" aria-hidden="true"></div>
+        </div>
+
+        <div class="meter-card">
+          <div class="meter-header">
+            <span>Studio Energy</span>
+            <strong id="energyPercent">32%</strong>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <span id="meterFill" class="meter-fill"></span>
+          </div>
+        </div>
+
+        <ul class="attribute-list" aria-label="Class attributes">
+          <li><span>Room</span><strong id="roomTone">Cool clarity</strong></li>
+          <li><span>Rhythm</span><strong id="rhythm">Slow holds</strong></li>
+          <li><span>Best for</span><strong id="bestFor">Recovery days</strong></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="src/js/script.js"></script>
+</body>
+</html>
